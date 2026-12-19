@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & DS | Faculty</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --purple: #9b5cff;
+  --light: #d7baff;
+  --bg: #10091d;
+  --white: #fff;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: #7c35ff;
+  filter: blur(180px);
+  opacity: .25;
+  top: -150px;
+  left: -150px;
+  z-index: -1;
+  animation: glow 8s infinite alternate;
+}
+
+@keyframes glow {
+  to { transform: translate(70vw, 60vh); }
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,9,29,.8);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: #c99cff;
+}
+
+.logo span { color: white; }
+
+nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ddd;
+  transition: .3s;
+}
+
+nav a:hover { color: #c99cff; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 28px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 130px 20px 70px;
+  background:
+    radial-gradient(ellipse at 50% 60%, #6828b955, transparent 60%);
+}
+
+.tag {
+  border: 1px solid #b57bff66;
+  padding: 9px 20px;
+  border-radius: 30px;
+  color: #d5b5ff;
+  letter-spacing: 2px;
+  font-size: 12px;
+  animation: fadeUp 1s;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 8vw, 90px);
+  line-height: 1.05;
+  margin: 28px 0;
+  animation: fadeUp 1.2s;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg,#a35bff,#e2baff,#9a68ff);
+  background-clip:text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #bcb0ca;
+  font-size: 17px;
+  line-height: 1.8;
+  animation: fadeUp 1.5s;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 15px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(110deg,#7838d7,#b36bff);
+  box-shadow: 0 0 30px #913eff55;
+  transition: .4s;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 0 40px #ad70ff99;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTION */
+section {
+  padding: 100px 8%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.heading small {
+  color: #b782ff;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.heading h2 {
+  font-size: clamp(32px,5vw,48px);
+  margin-top: 12px;
+}
+
+.heading p {
+  color: #aaa0b9;
+  margin-top: 12px;
+}
+
+/* FACULTY CARDS */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 28px;
+}
+
+.card {
+  background: linear-gradient(145deg,#28173f,#170e26);
+  border: 1px solid #a66bff30;
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+  transition: .5s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 100%;
+  top: -100%;
+  left: -25%;
+  background: linear-gradient(transparent,#b47aff18,transparent);
+  transform: rotate(25deg);
+  transition: .6s;
+}
+
+.card:hover::before { top: 100%; }
+
+.card:hover {
+  transform: translateY(-12px);
+  border-color: #b57bff;
+  box-shadow: 0 20px 50px #873fff30;
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 15px;
+  filter: saturate(.85);
+  transition: .5s;
+}
+
+.card:hover img {
+  filter: saturate(1.1);
+  transform: scale(1.02);
+}
+
+.card h3 {
+  font-size: 21px;
+  margin-top: 20px;
+}
+
+.card p {
+  color: #b98bff;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.card .email {
+  color: #aaa0b9;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* ABOUT */
+.about {
+  background: linear-gradient(120deg,#28133f,#160d24);
+  border-top: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  font-size: 40px;
+  margin-bottom: 25px;
+}
+
+.about-content p {
+  color: #c3b8d0;
+  line-height: 2;
+  font-size: 16px;
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.stat {
+  padding: 28px;
+  text-align: center;
+  background: #ffffff08;
+  border: 1px solid #b47aff30;
+  border-radius: 18px;
+}
+
+.stat h3 {
+  font-size: 36px;
+  color: #c18bff;
+}
+
+.stat p { color: #aaa; }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  color: #aaa;
+  border-top: 1px solid #ffffff15;
+  font-size: 13px;
+}
+
+footer span { color: #bd8bff; }
+
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+    background: #190e29;
+  }
+
+  nav ul.show { display: flex; }
+
+  .menu-btn { display: block; }
+
+  section { padding: 75px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">AI <span>&</span> DS.</div>
+
+  <ul id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#faculty">Our Faculty</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="tag">DEPARTMENT OF ARTIFICIAL INTELLIGENCE & DATA SCIENCE</div>
+
+  <h1>Meet Our <br><span>Faculty & Mentors</span></h1>
+
+  <p>
+    Inspiring minds, empowering innovation and shaping the future
+    through knowledge, research and technology.
+  </p>
+
+  <a href="#faculty" class="btn">Explore Our Faculty ↗</a>
+</header>
+
+<!-- FACULTY -->
+<section id="faculty">
+  <div class="heading reveal">
+    <small>THE PEOPLE BEHIND OUR SUCCESS</small>
+    <h2>Our Faculty Members</h2>
+    <p>Meet the dedicated educators guiding the next generation.</p>
+  </div>
+
+  <div class="faculty-grid">
+
+    <!-- Replace images, names and details -->
+
+    <div class="card reveal">
+      <img src="https://placehold.co/500x600/35204e/ffffff?text=Faculty+Photo" alt="Faculty member">
+      <h3>Faculty Name 01</h3>
+      <p>Head of Department</p>
+      <p class="email">hod@college.edu</p>
+    </div>
+
+    <div class="card reveal">
+      <img src="https://placehold.co/500x600/35204e/ffffff?text=Faculty+Photo" alt="Faculty member">
+      <h3>Faculty Name 02</h3>
+      <p>Associate Professor</p>
+      <p class="email">faculty2@college.edu</p>
+    </div>
+
+    <div class="card reveal">
+      <img src="https://placehold.co/500x600/35204e/ffffff?text=Faculty+Photo" alt="Faculty member">
+      <h3>Faculty Name 03</h3>
+      <p>Assistant Professor</p>
+      <p class="email">faculty3@college.edu</p>
+    </div>
+
+    <div class="card reveal">
+      <img src="https://placehold.co/500x600/35204e/ffffff?text=Faculty+Photo" alt="Faculty member">
+      <h3>Faculty Name 04</h3>
+      <p>Assistant Professor</p>
+      <p class="email">faculty4@college.edu</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-content reveal">
+    <small style="color:#c18bff;letter-spacing:3px">
+      DISCOVER OUR DEPARTMENT
+    </small>
+
+    <h2>Learning Beyond Limits.</h2>
+
+    <p>
+      The Department of Artificial Intelligence and Data Science
+      focuses on developing technical knowledge, creativity,
+      innovation and problem-solving abilities. Our faculty members
+      encourage students to explore emerging technologies and
+      transform ideas into meaningful solutions.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>01</h3>
+        <p>Innovation</p>
+      </div>
+      <div class="stat">
+        <h3>02</h3>
+        <p>Research</p>
+      </div>
+      <div class="stat">
+        <h3>03</h3>
+        <p>Excellence</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="heading reveal">
+    <small>GET IN TOUCH</small>
+    <h2>Connect With Us</h2>
+    <p>Department of Artificial Intelligence & Data Science</p>
+    <a href="mailto:college@example.com" class="btn">
+      Contact Department ↗
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Department of AI & DS</span>.
+  All Rights Reserved.
+  <br><br>
+  Official College Website
+</footer>
+
+<script>
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+// CLOSE MENU AFTER CLICK
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+<canvas id="particles"></canvas>
+
+<div class="ambient-glow glow-one"></div>
+<div class="ambient-glow glow-two"></div>
+<div class="ambient-glow glow-three"></div>
+
+<div class="cursor-glow"></div>
+<div class="floating-elements">
+  <div class="float-icon icon-one">✦ AI</div>
+  <div class="float-icon icon-two">⌘ DATA</div>
+  <div class="float-icon icon-three">◈ INNOVATE</div>
+  <div class="float-icon icon-four">✧ FUTURE</div>
+</div>
