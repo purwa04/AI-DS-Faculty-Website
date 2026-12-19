@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* ===== LIVING FUTURISTIC BACKGROUND ===== */
 
 #particles {
@@ -236,4 +237,244 @@ nav {
 
 .cursor-glow {
   z-index: 20;
+=======
+/* ===== LIVING FUTURISTIC BACKGROUND ===== */
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambient-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .22;
+  pointer-events: none;
+  z-index: -1;
+  animation: ambientMove 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+  background: #a855f7;
+  top: 15%;
+  left: 5%;
+}
+
+.glow-two {
+  background: #6034ff;
+  right: 5%;
+  top: 45%;
+  animation-delay: -4s;
+}
+
+.glow-three {
+  background: #e879f9;
+  bottom: 0;
+  left: 35%;
+  animation-delay: -7s;
+}
+
+@keyframes ambientMove {
+  from { transform: translate(0,0) scale(.8); }
+  to { transform: translate(100px,-80px) scale(1.3); }
+}
+
+/* ===== FLOATING AI ELEMENTS ===== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.floating-elements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.float-icon {
+  position: absolute;
+  padding: 12px 20px;
+  border: 1px solid #b77aff66;
+  border-radius: 15px;
+  color: #e0c5ff;
+  background: #8c4bd51c;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px #9b5cff20;
+  animation: floating 5s ease-in-out infinite;
+}
+
+.icon-one { top: 25%; left: 10%; }
+.icon-two { top: 35%; right: 10%; animation-delay: -1s; }
+.icon-three { bottom: 23%; left: 15%; animation-delay: -2s; }
+.icon-four { bottom: 20%; right: 14%; animation-delay: -3s; }
+
+@keyframes floating {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-25px) rotate(4deg); }
+}
+
+/* ===== ANIMATED HERO TITLE ===== */
+
+.hero h1 span {
+  background: linear-gradient(
+    90deg,
+    #a855f7,
+    #f0abfc,
+    #818cf8,
+    #a855f7
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 5s linear infinite;
+}
+
+@keyframes gradientFlow {
+  to { background-position: 300% center; }
+}
+
+/* ===== 3D FACULTY CARDS ===== */
+
+.card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .2s ease, box-shadow .4s ease;
+}
+
+.card img {
+  transition: transform .6s ease, filter .5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+.card:hover {
+  box-shadow:
+    0 15px 50px #a855f755,
+    0 0 20px #a855f733;
+}
+
+/* ===== GLOWING BUTTON ===== */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff80,
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left .7s ease;
+}
+
+.btn:hover::before {
+  left: 150%;
+}
+
+/* ===== SCROLLING DIGITAL GRID ===== */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#b57bff0c 1px, transparent 1px),
+    linear-gradient(90deg,#b57bff0c 1px,transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom,black,transparent);
+  animation: gridMove 20s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes gridMove {
+  to { background-position: 55px 55px; }
+}
+
+/* ===== MOUSE FOLLOWING LIGHT ===== */
+
+.cursor-glow {
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #a855f725,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  z-index: 5;
+  display: none;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (min-width: 769px) {
+  .cursor-glow { display: block; }
+}
+
+@media (max-width: 768px) {
+  .float-icon {
+    font-size: 10px;
+    padding: 8px 10px;
+    opacity: .7;
+  }
+
+  .icon-one { left: 3%; }
+  .icon-two { right: 3%; }
+  .icon-three { left: 3%; }
+  .icon-four { right: 3%; }
+
+  .ambient-glow {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+header, section, footer {
+  position: relative;
+  z-index: 1;
+}
+
+nav {
+  z-index: 10;
+}
+
+.cursor-glow {
+  z-index: 20;
+>>>>>>> 6d684c8d3ddc9a3de9502e4ec8ec6bf9f37e5cf7
 }
